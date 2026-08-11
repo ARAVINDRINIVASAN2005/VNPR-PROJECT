@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VNPR | Vehicle Number Plate Recognition</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS -->
+   <link rel="stylesheet" href="../static/css/style.css">
+
+</head>
+
+<body>
+
+<!-- ===========================
+LOADING SCREEN
+=========================== -->
+
+<div class="loader">
+
+    <div class="loader-circle"></div>
+
+    <h2>VNPR</h2>
+
+</div>
+
+
+
+<!-- ===========================
+BACKGROUND
+=========================== -->
+
+<div class="background">
+
+    <span class="circle c1"></span>
+    <span class="circle c2"></span>
+    <span class="circle c3"></span>
+    <span class="circle c4"></span>
+    <span class="circle c5"></span>
+
+</div>
+
+
+
+
+<!-- ===========================
+HEADER
+=========================== -->
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">
+
+<i class="fa-solid fa-car-side"></i>
+
+<h2>VNPR</h2>
+
+</div>
+
+<ul class="nav-links">
+
+<li>
+<a href="/">Home</a>
+</li>
+
+<li>
+<a href="/dashboard">Dashboard</a>
+</li>
+
+<li>
+<a href="/recognition">Recognition</a>
+</li>
+
+<li>
+<a href="/database">Database</a>
+</li>
+
+</ul>
+
+
+
+<div class="nav-btn">
+
+<a href="/recognition">
+
+<button>
+
+Get Started
+
+</button>
+
+</a>
+
+</div>
+
+
+
+<div class="menu-btn">
+
+<i class="fa-solid fa-bars"></i>
+
+</div>
+
+</nav>
+
+</header>
+
+
+
+
+<!-- ===========================
+HERO SECTION
+=========================== -->
+
+<section class="hero">
+
+<div class="hero-container">
+
+<div class="hero-left"
+data-aos="fade-right"
+data-aos-duration="1200">
+
+<span class="badge">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+AI Powered Recognition
+
+</span>
+
+<h1>
+
+Vehicle Number
+
+Plate Recognition
+
+<span>System</span>
+
+</h1>
+
+<p>
+
+A modern AI-powered Vehicle Number Plate Recognition system
+that accurately detects, extracts, and recognizes vehicle
+registration numbers using Computer Vision, OCR, and Deep Learning.
+
+Designed for smart traffic management, parking systems,
+security surveillance, and automated monitoring.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="/recognition">
+
+<button class="primary-btn">
+
+<i class="fa-solid fa-camera"></i>
+
+Start Detection
+
+</button>
+
+</a>
+
+<a href="#features">
+
+<button class="secondary-btn">
+
+Learn More
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="hero-right"
+data-aos="fade-left"
+data-aos-duration="1200">
+
+<div class="glass-card main-card">
+
+<div class="card-top">
+
+<i class="fa-solid fa-car"></i>
+
+<span>AI Recognition</span>
+
+</div>
+
+<div class="plate-box">
+
+TN 09 AB 4582
+
+</div>
+
+<div class="progress">
+
+<div class="progress-fill"></div>
+
+</div>
+
+<div class="confidence">
+
+Recognition Accuracy
+
+<strong>98.74%</strong>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="floating-card card-one">
+
+<i class="fa-solid fa-camera"></i>
+
+<h4>Live Camera</h4>
+
+<p>Real-Time Capture</p>
+
+</div>
+
+
+
+
+
+<div class="floating-card card-two">
+
+<i class="fa-solid fa-database"></i>
+
+<h4>Database</h4>
+
+<p>PostgreSQL</p>
+
+</div>
+
+
+
+
+
+<div class="floating-card card-three">
+
+<i class="fa-solid fa-file-lines"></i>
+
+<h4>OCR Result</h4>
+
+<p>Detected Successfully</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="scroll-indicator">
+
+<span></span>
+
+</div>
+
+</section>
+<!-- ======================================================
+     STATISTICS SECTION
+====================================================== -->
+
+<section class="stats" id="stats">
+
+    <div class="container">
+
+        <div class="section-title" data-aos="fade-up">
+            <h2>System Performance</h2>
+            <p>Real-time AI-powered vehicle recognition analytics.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fa-solid fa-car-side"></i>
+                <h2 class="counter" data-target="12540">0</h2>
+                <p>Vehicles Scanned</p>
+            </div>
+
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fa-solid fa-camera"></i>
+                <h2 class="counter" data-target="24">0</h2>
+                <p>Active Cameras</p>
+            </div>
+
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fa-solid fa-brain"></i>
+                <h2>
+                    <span class="counter" data-target="98">0</span>%
+                </h2>
+                <p>OCR Accuracy</p>
+            </div>
+
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="400">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <h2 class="counter" data-target="7856">0</h2>
+                <p>History Records</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ======================================================
+     FEATURES
+====================================================== -->
+
+<section class="features" id="features">
+
+    <div class="container">
+
+        <div class="section-title"
+             data-aos="fade-up">
+
+            <h2>Core Features</h2>
+
+            <p>
+                Built with Artificial Intelligence, Computer Vision,
+                OCR and a modern web dashboard.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card"
+                 data-aos="fade-up"
+                 data-aos-delay="100">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                </div>
+
+                <h3>Image Capture</h3>
+
+                <p>
+
+                    Upload high-quality vehicle images or capture
+                    them directly from surveillance cameras for
+                    processing.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card"
+                 data-aos="fade-up"
+                 data-aos-delay="200">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+                <h3>Plate Detection</h3>
+
+                <p>
+
+                    OpenCV detects and isolates the number plate
+                    from the complete vehicle image with high
+                    precision.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card"
+                 data-aos="fade-up"
+                 data-aos-delay="300">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-font"></i>
+
+                </div>
+
+                <h3>OCR Recognition</h3>
+
+                <p>
+
+                    Tesseract OCR extracts vehicle registration
+                    numbers accurately from the detected plate.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card"
+                 data-aos="fade-up"
+                 data-aos-delay="400">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                </div>
+
+                <h3>Analytics Dashboard</h3>
+
+                <p>
+
+                    Monitor recognition history, detection reports,
+                    system accuracy and live statistics.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card"
+                 data-aos="fade-up"
+                 data-aos-delay="500">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-database"></i>
+
+                </div>
+
+                <h3>PostgreSQL Storage</h3>
+
+                <p>
+
+                    Securely store recognized number plates,
+                    timestamps, images and scan history.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card"
+                 data-aos="fade-up"
+                 data-aos-delay="600">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <h3>Secure System</h3>
+
+                <p>
+
+                    Modern backend architecture with secure
+                    authentication and encrypted communication.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ======================================================
+     WHY CHOOSE VNPR
+====================================================== -->
+
+<section class="why-us">
+
+    <div class="container why-container">
+
+        <div class="why-left"
+             data-aos="fade-right">
+
+            <img src="{{ url_for('static', filename='images/hero.png') }}"
+                 alt="VNPR">
+
+        </div>
+
+
+
+        <div class="why-right"
+             data-aos="fade-left">
+
+            <span class="small-title">
+
+                WHY CHOOSE US
+
+            </span>
+
+            <h2>
+
+                Smarter Vehicle Recognition
+                Using Artificial Intelligence
+
+            </h2>
+
+            <p>
+
+                VNPR combines Computer Vision, Image Processing,
+                OCR and Artificial Intelligence to provide fast,
+                reliable and accurate vehicle number plate
+                recognition for real-world applications.
+
+            </p>
+
+
+
+            <div class="why-list">
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Real-Time Number Plate Detection
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    AI Based OCR Recognition
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    PostgreSQL Data Storage
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Interactive Dashboard
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Fully Responsive Design
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Modern Glassmorphism UI
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ======================================================
+     HOW IT WORKS
+====================================================== -->
+
+<section class="workflow" id="workflow">
+
+    <div class="container">
+
+        <div class="section-title"
+             data-aos="fade-up">
+
+            <h2>How It Works</h2>
+
+            <p>
+                Simple, intelligent and fully automated recognition workflow.
+            </p>
+
+        </div>
+
+        <div class="workflow-container">
+
+            <div class="workflow-card"
+                 data-aos="fade-up"
+                 data-aos-delay="100">
+
+                <div class="workflow-icon">
+                    <i class="fa-solid fa-upload"></i>
+                </div>
+
+                <h3>01</h3>
+
+                <h4>Upload Image</h4>
+
+                <p>
+                    Upload a vehicle image or capture it directly
+                    from a surveillance camera.
+                </p>
+
+            </div>
+
+            <div class="workflow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <div class="workflow-card"
+                 data-aos="fade-up"
+                 data-aos-delay="200">
+
+                <div class="workflow-icon">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+
+                <h3>02</h3>
+
+                <h4>Plate Detection</h4>
+
+                <p>
+
+                    OpenCV detects and crops the
+                    vehicle number plate automatically.
+
+                </p>
+
+            </div>
+
+            <div class="workflow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <div class="workflow-card"
+                 data-aos="fade-up"
+                 data-aos-delay="300">
+
+                <div class="workflow-icon">
+                    <i class="fa-solid fa-font"></i>
+                </div>
+
+                <h3>03</h3>
+
+                <h4>OCR Recognition</h4>
+
+                <p>
+
+                    OCR extracts the vehicle registration
+                    number with high accuracy.
+
+                </p>
+
+            </div>
+
+            <div class="workflow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <div class="workflow-card"
+                 data-aos="fade-up"
+                 data-aos-delay="400">
+
+                <div class="workflow-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+
+                <h3>04</h3>
+
+                <h4>Save & Display</h4>
+
+                <p>
+
+                    Store the result inside PostgreSQL
+                    and display it on the dashboard.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ======================================================
+     TECHNOLOGY STACK
+====================================================== -->
+
+<section class="technology">
+
+    <div class="container">
+
+        <div class="section-title"
+             data-aos="fade-up">
+
+            <h2>Technology Stack</h2>
+
+            <p>
+                Technologies powering the VNPR application.
+            </p>
+
+        </div>
+
+        <div class="tech-grid">
+
+            <div class="tech-card" data-aos="zoom-in">
+                <i class="fa-brands fa-html5"></i>
+                <h3>HTML5</h3>
+            </div>
+
+            <div class="tech-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fa-brands fa-css3-alt"></i>
+                <h3>CSS3</h3>
+            </div>
+
+            <div class="tech-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fa-brands fa-js"></i>
+                <h3>JavaScript</h3>
+            </div>
+
+            <div class="tech-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fa-brands fa-python"></i>
+                <h3>Python</h3>
+            </div>
+
+            <div class="tech-card" data-aos="zoom-in" data-aos-delay="400">
+                <i class="fa-solid fa-eye"></i>
+                <h3>OpenCV</h3>
+            </div>
+
+            <div class="tech-card" data-aos="zoom-in" data-aos-delay="500">
+                <i class="fa-solid fa-file-lines"></i>
+                <h3>Tesseract OCR</h3>
+            </div>
+
+            <div class="tech-card" data-aos="zoom-in" data-aos-delay="600">
+                <i class="fa-solid fa-database"></i>
+                <h3>PostgreSQL</h3>
+            </div>
+
+            <div class="tech-card" data-aos="zoom-in" data-aos-delay="700">
+                <i class="fa-solid fa-fire"></i>
+                <h3>Flask</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ======================================================
+     CALL TO ACTION
+====================================================== -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <div class="cta-box"
+             data-aos="zoom-in">
+
+            <h2>
+
+                Ready to Detect Vehicle Number Plates?
+
+            </h2>
+
+            <p>
+
+                Start recognizing vehicle registration numbers
+                with Artificial Intelligence and OCR.
+
+            </p>
+
+            <a href="/recognition">
+
+                <button>
+
+                    Start Recognition
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    <div class="container footer-grid">
+
+        <div>
+
+            <h2>VNPR</h2>
+
+            <p>
+
+                AI Powered Vehicle Number Plate Recognition System
+                developed using Flask, OpenCV, OCR and PostgreSQL.
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <ul>
+
+                <li><a href="/">Home</a></li>
+
+                <li><a href="/dashboard">Dashboard</a></li>
+
+                <li><a href="/recognition">Recognition</a></li>
+
+                <li><a href="/database">Database</a></li>
+
+            </ul>
+
+        </div>
+
+        <div>
+
+            <h3>Technologies</h3>
+
+            <ul>
+
+                <li>Python Flask</li>
+
+                <li>OpenCV</li>
+
+                <li>Tesseract OCR</li>
+
+                <li>PostgreSQL</li>
+
+            </ul>
+
+        </div>
+
+        <div>
+
+            <h3>Follow Us</h3>
+
+            <div class="social-links">
+
+                <a href="#"><i class="fab fa-github"></i></a>
+
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+
+                <a href="#"><i class="fab fa-instagram"></i></a>
+
+                <a href="#"><i class="fab fa-youtube"></i></a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        © 2026 VNPR System | Developed by Aravind Srinivasan
+
+    </div>
+
+</footer>
+
+
+
+<!-- ==========================
+AOS
+========================== -->
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+
+duration:1000,
+
+once:true
+
+});
+
+</script>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script src="../static/js/script.js"></script>
+
+</body>
+
+</html>

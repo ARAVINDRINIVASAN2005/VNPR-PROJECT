@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>VNPR Dashboard</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Dashboard CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-car-side"></i>
+
+        <h2>VNPR</h2>
+
+    </div>
+
+    <ul>
+
+        <li class="active">
+
+            <a href="/dashboard">
+
+                <i class="fa-solid fa-table-columns"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="/">
+
+                <i class="fa-solid fa-house"></i>
+
+                Home
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="/recognition">
+
+                <i class="fa-solid fa-camera"></i>
+
+                Recognition
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="/database">
+
+                <i class="fa-solid fa-database"></i>
+
+                Database
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</aside>
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="main-content">
+
+<header class="topbar">
+
+    <div>
+
+        <h1>
+
+            Dashboard
+
+        </h1>
+
+        <p>
+
+            Vehicle Number Plate Recognition System
+
+        </p>
+
+    </div>
+
+</header>
+
+<!-- =========================
+     STATISTICS
+========================= -->
+
+<section class="cards">
+
+    <!-- Total Vehicles -->
+
+    <div class="card">
+
+        <div>
+
+            <h4>
+
+                Total Vehicles
+
+            </h4>
+
+            <h2>
+
+                {{ total_vehicles }}
+
+            </h2>
+    
+
+        </div>
+
+        <i class="fa-solid fa-car-side"></i>
+
+    </div>
+
+    <!-- Latest Plate -->
+
+    <!-- Today's Detections -->
+
+<div class="card">
+
+    <div>
+
+        <h4>
+
+            Today's Detections
+
+        </h4>
+
+        <h2>
+
+            {{ today }}
+
+        </h2>
+
+    </div>
+
+    <i class="fa-solid fa-calendar-day"></i>
+
+    </div>
+
+    <!-- OCR Accuracy -->
+
+   <!-- Monthly Detections -->
+
+<div class="card">
+
+    <div>
+
+        <h4>
+
+            Monthly Detections
+
+        </h4>
+
+        <h2>
+
+            {{ monthly }}
+
+        </h2>
+
+    </div>
+
+    <i class="fa-solid fa-calendar"></i>
+
+</div>
+
+    <!-- Database -->
+
+    <div class="card">
+
+        <div>
+
+            <h4>
+    Monthly Detections
+</h4>
+
+<h2>
+    {{ monthly }}
+</h2>
+
+        </div>
+
+        <i class="fa-solid fa-database"></i>
+
+    </div>
+
+</section>
+<!-- ===========================================
+     ANALYTICS SECTION
+=========================================== -->
+
+<section class="analytics">
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <h3>Vehicle Detection Analytics</h3>
+
+        </div>
+
+        <canvas id="vehicleChart"></canvas>
+
+    </div>
+
+
+
+    <div class="accuracy-card">
+
+        <h3>OCR Accuracy</h3>
+
+        <div class="circle-progress">
+
+            <div class="circle">
+
+                <h2>98%</h2>
+
+            </div>
+
+        </div>
+
+        <div class="accuracy-list">
+
+            <div>
+
+                <span>Recognition</span>
+
+                <strong>98%</strong>
+
+            </div>
+
+            <div>
+
+                <span>Detection</span>
+
+                <strong>99%</strong>
+
+            </div>
+
+            <div>
+
+                <span>Database</span>
+
+                <strong>100%</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ===========================================
+     RECENT DETECTIONS
+=========================================== -->
+
+<section class="recent-section">
+
+    <div class="recent-card">
+
+        <div class="card-header">
+
+            <h3>Latest Vehicle Detection</h3>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Plate Number</th>
+
+                    <th>Image</th>
+
+                    <th>Date & Time</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% if records %}
+
+                    {% for record in records %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ record.id }}
+
+                        </td>
+
+                        <td>
+
+                            {{ record.plate_number }}
+
+                        </td>
+<td>
+
+    <img
+        src="{{ url_for('static', filename='uploads/' + record.image_name) }}"
+        class="table-image"
+        alt="Vehicle">
+
+</td>
+
+                        <td>
+
+                            {{ record.detected_at.strftime('%d-%m-%Y %I:%M %p') }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="4">
+
+                            No vehicle records found.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <div class="activity-card">
+
+        <h3>Recent Activity</h3>
+
+        <div class="activity-list">
+
+            <div class="activity">
+
+                <i class="fa-solid fa-camera"></i>
+
+                <div>
+
+                    <h4>Vehicle Detection</h4>
+
+                    <p>Vehicle image processed successfully.</p>
+
+                </div>
+
+            </div>
+
+            <div class="activity">
+
+                <i class="fa-solid fa-id-card"></i>
+
+                <div>
+
+                    <h4>Plate Recognition</h4>
+
+                    <p>OCR extracted the vehicle number.</p>
+
+                </div>
+
+            </div>
+
+            <div class="activity">
+
+                <i class="fa-solid fa-database"></i>
+
+                <div>
+
+                    <h4>Database Updated</h4>
+
+                    <p>Vehicle information saved successfully.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ===========================================
+     SYSTEM STATUS
+=========================================== -->
+
+<section class="system-status">
+
+    <div class="status-card">
+
+        <div class="status-header">
+
+            <h3>System Status</h3>
+
+            <span class="online">
+
+                <i class="fa-solid fa-circle"></i>
+
+                Online
+
+            </span>
+
+        </div>
+
+        <div class="status-body">
+
+            <div class="status-item">
+
+                <span>Flask Server</span>
+
+                <strong class="green">Running</strong>
+
+            </div>
+
+            <div class="status-item">
+
+                <span>YOLO Detector</span>
+
+                <strong class="green">Loaded</strong>
+
+            </div>
+
+            <div class="status-item">
+
+                <span>EasyOCR</span>
+
+                <strong class="green">Active</strong>
+
+            </div>
+
+            <div class="status-item">
+
+                <span>PostgreSQL</span>
+
+                <strong class="green">Connected</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="status-card">
+
+        <div class="status-header">
+
+            <h3>Project Information</h3>
+
+        </div>
+
+        <div class="status-body">
+
+            <div class="status-item">
+
+                <span>Project</span>
+
+                <strong>VNPR</strong>
+
+            </div>
+
+            <div class="status-item">
+
+                <span>Framework</span>
+
+                <strong>Flask</strong>
+
+            </div>
+
+            <div class="status-item">
+
+                <span>Database</span>
+
+                <strong>PostgreSQL</strong>
+
+            </div>
+
+            <div class="status-item">
+
+                <span>OCR Engine</span>
+
+                <strong>EasyOCR</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="status-card">
+
+        <div class="status-header">
+
+            <h3>Storage Usage</h3>
+
+        </div>
+
+        <div class="storage">
+
+            <div class="storage-info">
+
+                <span>Uploaded Images</span>
+
+                <span>Growing</span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div class="progress-fill storage-fill"></div>
+
+            </div>
+
+            <div class="storage-info">
+
+                <span>Database</span>
+
+                <span>Active</span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div class="progress-fill database-fill"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ===========================================
+     FOOTER
+=========================================== -->
+
+<footer class="dashboard-footer">
+
+    <p>
+
+        © 2026 Vehicle Number Plate Recognition System
+
+    </p>
+
+    <p>
+
+        Developed by Aravind Srinivasan
+
+    </p>
+
+</footer>
+
+</main>
+
+</div>
+
+<!-- ===========================================
+     CHART.JS
+=========================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Dashboard JavaScript -->
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

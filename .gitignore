@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# Flask
+instance/
+
+# IDE
+.vscode/
+
+# Python cache
+.pytest_cache/
+
+# Generated/uploaded files
+static/uploads/*
+static/crops/*
+
+# OS files
+.DS_Store
+Thumbs.db
